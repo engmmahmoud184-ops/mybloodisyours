@@ -1,0 +1,22 @@
+.short-video {
+  width: min(calc(100% - 28px), 480px);
+  margin: 24px auto;
+  padding: clamp(14px, 4vw, 26px);
+  box-sizing: border-box;
+  border: 1px solid #dfe7f1;
+  border-radius: 22px;
+  background: #fff;
+  color: #102d52;
+  text-align: center;
+}
+.short-video h2 { margin: 0 0 14px; }
+.short-video iframe {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #102d52;
+}
+.short-video a { color: #981731; font-weight: 700; }
