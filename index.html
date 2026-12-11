@@ -14,6 +14,7 @@
 
   <script src="app.js?v=rc1" defer></script>
   <script src="supporters.js?v=partner21" defer></script>
+  <script src="emergency-ticker.js" defer></script>
 
   <link rel="canonical" href="https://mybloodisyours.com/">
   <meta property="og:title" content="My Blood Is Yours | دمنا واحد">
@@ -103,6 +104,16 @@
         <a class="v6-btn v6-btn-white" href="emergency-request.html">
           <span lang="ar" dir="rtl">أضف حالة طارئة</span> · Add an Urgent Request
         </a>
+        <section id="emergencyTicker" class="urgent-ticker" hidden lang="ar" dir="rtl">
+          <strong>حالات طارئة</strong>
+          <div id="emergencyItems" class="urgent-ticker-items"></div>
+        </section>
+        <dialog id="emergencyDetails" class="urgent-details" lang="ar" dir="rtl" aria-labelledby="emergencyTitle">
+          <h2 id="emergencyTitle">تفاصيل الحالة الطارئة</h2>
+          <p id="emergencyInfo"></p>
+          <p id="emergencyLinks"></p>
+          <form method="dialog"><button class="btn btn-secondary">إغلاق</button></form>
+        </dialog>
 
         <div class="v6-trust hero-trust">
           <span>✓ مجاني دائمًا · Always free</span>

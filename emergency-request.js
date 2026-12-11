@@ -3,6 +3,12 @@
 const form = document.getElementById("emergencyRequest");
 const button = document.getElementById("sendRequest");
 const statusMessage = document.getElementById("requestStatus");
+const samePhone = document.getElementById("samePhone");
+const whatsappInput = document.getElementById("whatsapp");
+
+samePhone.addEventListener("change", () => {
+  whatsappInput.disabled = samePhone.checked;
+});
 
 if (window.MyBloodApp) {
   button.disabled = false;
@@ -12,26 +18,38 @@ if (window.MyBloodApp) {
     const hospital = document.getElementById("hospital").value.trim();
     const blood = document.getElementById("blood").value;
     const phone = MyBloodApp.cleanPhone(document.getElementById("phone").value);
+    const whatsappRaw = samePhone.checked ? phone : whatsappInput.value.trim();
+    const cleanWhatsApp = MyBloodApp.cleanPhone(whatsappRaw);
+    const whatsapp = !whatsappRaw ? ""
+      : cleanWhatsApp.startsWith("+") ? cleanWhatsApp.slice(1)
+      : cleanWhatsApp.startsWith("00") ? cleanWhatsApp.slice(2)
+      : MyBloodApp.normalizeLebanonPhone(cleanWhatsApp);
 
     if (patient.length < 3 || !hospital || !/^\+?[0-9]{7,15}$/.test(phone)) {
       statusMessage.textContent = "يرجى إدخال اسم المريض والمستشفى ورقم تواصل صالح.";
+      return;
+    }
+    if (whatsappRaw && (!/^\+?[0-9]{7,15}$/.test(MyBloodApp.cleanPhone(whatsappRaw)) ||
+        !/^[1-9][0-9]{6,14}$/.test(whatsapp))) {
+      statusMessage.textContent = "يرجى إدخال رقم واتساب صالح أو تركه فارغًا.";
       return;
     }
 
     button.disabled = true;
     statusMessage.textContent = "جارٍ إرسال الطلب…";
     try {
-      await MyBloodApp.addContactRequest({
-        FullName: patient,
-        PhoneNumber: phone,
-        Email: "",
-        RequestType: "General Inquiry",
-        Message: JSON.stringify({ type: "UrgentBloodRequest", hospital, bloodType: blood }),
-        CreatedAt: new Date().toISOString(),
-        Source: "WebsiteV3"
+      await MyBloodApp.request("/EmergencyRequests.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          patient, hospital, blood, phone, whatsapp,
+          consent: true,
+          createdAt: { ".sv": "timestamp" }
+        })
       });
       form.reset();
-      statusMessage.textContent = "تم إرسال طلب الحالة الطارئة إلى فريق دمنا واحد.";
+      whatsappInput.disabled = false;
+      statusMessage.textContent = "تم حفظ الحالة الطارئة للنشر على الصفحة الرئيسية.";
     } catch {
       statusMessage.textContent = "تعذّر إرسال الطلب. يرجى المحاولة مجددًا.";
     } finally {

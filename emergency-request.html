@@ -38,7 +38,12 @@
       <label class="form-label" for="phone">رقم للتواصل</label>
       <input class="form-control" id="phone" type="tel" dir="ltr" required maxlength="30">
     </div>
-    <p><label><input type="checkbox" required> لدي موافقة على مشاركة هذه المعلومات مع فريق دمنا واحد.</label></p>
+    <div class="form-group">
+      <label class="form-label" for="whatsapp">رقم واتساب (اختياري، مع رمز البلد)</label>
+      <input class="form-control" id="whatsapp" type="tel" dir="ltr" placeholder="+961…" maxlength="30">
+      <label><input id="samePhone" type="checkbox"> استخدم رقم الاتصال نفسه لواتساب</label>
+    </div>
+    <p><label><input type="checkbox" required> لدي موافقة المريض أو من ينوب عنه على نشر هذه المعلومات وأرقام التواصل على الموقع.</label></p>
     <button class="btn btn-primary" id="sendRequest" type="submit" disabled>إرسال الطلب</button>
     <p id="requestStatus" role="status" aria-live="polite"></p>
   </form>
