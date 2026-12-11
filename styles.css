@@ -6505,7 +6505,18 @@ textarea:focus-visible{
   }
 }
 .urgent-ticker{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-top:14px;padding:8px 12px;border:1px solid #f2ced5;border-radius:16px;background:#fff5f7;color:#83162a;text-align:start;box-shadow:0 5px 18px #83162a0d}
-.home-v6 .v7-hero-compact .v6-actions{flex-wrap:wrap}
+@media(min-width:681px){
+  .home-v6 .v7-hero-compact .v6-actions{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .home-v6 .v7-hero-compact .hero-action{
+    width:100%;
+    min-width:0;
+    gap:7px;
+    padding-inline:9px;
+  }
+}
 .home-v6 .v7-hero-compact .hero-action-urgent{
   border:1px solid #efb8c2;
   background:#fff0f3;
