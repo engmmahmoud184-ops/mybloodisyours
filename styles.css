@@ -6505,7 +6505,16 @@ textarea:focus-visible{
   }
 }
 .urgent-ticker{margin-top:16px;padding:12px;border:1px solid #f1c3ca;border-radius:12px;background:#fff4f5;color:#83162a;text-align:start}
-.urgent-ticker-items{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}
+.urgent-ticker-window{overflow:hidden}
+.urgent-ticker-items{display:flex;gap:8px;width:max-content;min-width:100%;padding:8px 2px;animation:urgent-scroll 22s linear infinite}
+.urgent-ticker-items:has(button:hover,button:focus-visible){animation-play-state:paused}
+.urgent-ticker:has(input:checked) .urgent-ticker-window{overflow:auto}
+.urgent-ticker:has(input:checked) .urgent-ticker-items{animation:none}
+@keyframes urgent-scroll{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){
+  .urgent-ticker-window{overflow:auto}
+  .urgent-ticker-items{animation:none}
+}
 .urgent-ticker-items button{flex:none;padding:8px 12px;border:1px solid #f1c3ca;border-radius:8px;background:#fff;color:inherit;cursor:pointer;font:inherit}
 .urgent-details{width:min(92vw,460px);border:0;border-radius:16px;padding:24px;color:#102d52}
 .urgent-details::backdrop{background:#102d5299}

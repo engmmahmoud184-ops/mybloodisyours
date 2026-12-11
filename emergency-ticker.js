@@ -12,7 +12,16 @@ async function loadEmergencyTicker() {
     .forEach(record => {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = record.blood + " · " + record.hospital;
+      button.append("حالة طارئة: المريض " + record.patient + " بحاجة إلى دم من فئة ");
+      for (const [value, suffix] of [
+        [record.blood, " في مستشفى " + record.hospital + ". للتبرع والتواصل: "],
+        [record.phone, ""]
+      ]) {
+        const part = document.createElement("bdi");
+        part.dir = "ltr";
+        part.textContent = value;
+        button.append(part, suffix);
+      }
       button.addEventListener("click", () => {
         document.getElementById("emergencyInfo").textContent =
           "المريض: " + record.patient + " | المستشفى: " + record.hospital +

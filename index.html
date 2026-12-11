@@ -10,11 +10,11 @@
   <link rel="icon" href="assets/logo-32.png">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=partner21">
+  <link rel="stylesheet" href="styles.css?v=urgent3">
 
   <script src="app.js?v=rc1" defer></script>
   <script src="supporters.js?v=partner21" defer></script>
-  <script src="emergency-ticker.js?v=2" defer></script>
+  <script src="emergency-ticker.js?v=3" defer></script>
 
   <link rel="canonical" href="https://mybloodisyours.com/">
   <meta property="og:title" content="My Blood Is Yours | دمنا واحد">
@@ -57,7 +57,10 @@
 <main id="mainContent">
   <section id="emergencyTicker" class="v6-shell urgent-ticker" hidden lang="ar" dir="rtl" aria-label="الحالات الطارئة">
     <strong>حالات طارئة</strong>
-    <div id="emergencyItems" class="urgent-ticker-items"></div>
+    <div class="urgent-ticker-window">
+      <div id="emergencyItems" class="urgent-ticker-items"></div>
+    </div>
+    <label><input type="checkbox"> إيقاف حركة الشريط</label>
   </section>
   <dialog id="emergencyDetails" class="urgent-details" lang="ar" dir="rtl" aria-labelledby="emergencyTitle">
     <h2 id="emergencyTitle">تفاصيل الحالة الطارئة</h2>
