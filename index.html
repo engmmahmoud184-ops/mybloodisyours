@@ -15,7 +15,6 @@
 
   <script src="app.js?v=rc1" defer></script>
   <script src="supporters.js?v=partner21" defer></script>
-  <script src="emergency-ticker.js?v=4" defer></script>
 
   <link rel="canonical" href="https://mybloodisyours.com/">
   <meta property="og:title" content="My Blood Is Yours | دمنا واحد">
@@ -23,51 +22,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mybloodisyours.com/">
   <meta property="og:image" content="https://mybloodisyours.com/assets/logo-512.png">
+<script type="module" src="site-header.js"></script>
 </head>
 
 <body class="home-v6">
 <a class="skip-link" href="#mainContent">Skip to content</a>
 
-<header class="v6-nav">
-  <a class="v6-brand" href="index.html">
-    <img src="assets/logo-64.png" alt="My Blood Is Yours logo">
-    <span>
-      <strong>My Blood Is Yours</strong>
-      <small>دمنا واحد</small>
-    </span>
-  </a>
-
-  <button class="v6-menu"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          onclick="toggleV6Menu(this)">
-    ☰
-  </button>
-
-  <nav id="v6NavLinks" class="v6-nav-links">
-    <a href="#how">How It Works</a>
-    <a href="#coverage">Lebanon Coverage</a>
-    <a href="#supporters">Supporters</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a class="v6-nav-cta" href="search-wizard.html">Find Blood Donor</a>
-  </nav>
-</header>
 
 <main id="mainContent">
-  <section id="emergencyTicker" class="v6-shell urgent-ticker" hidden lang="ar" dir="rtl" aria-label="الحالات الطارئة">
-    <strong>حالات طارئة</strong>
-    <div class="urgent-ticker-window">
-      <div id="emergencyItems" class="urgent-ticker-items"></div>
-    </div>
-  </section>
-  <dialog id="emergencyDetails" class="urgent-details" lang="ar" dir="rtl" aria-labelledby="emergencyTitle">
-    <h2 id="emergencyTitle">تفاصيل الحالة الطارئة</h2>
-    <p id="emergencyInfo"></p>
-    <p id="emergencyLinks"></p>
-    <form method="dialog"><button class="btn btn-secondary">إغلاق</button></form>
-  </dialog>
 
   <section class="v6-hero v7-hero-compact">
     <div class="v6-hero-light"></div>
@@ -566,12 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
     loadSupporters();
   }
 });
-
-function toggleV6Menu(button) {
-  const nav = document.getElementById("v6NavLinks");
-  const isOpen = nav.classList.toggle("is-open");
-  button.setAttribute("aria-expanded", String(isOpen));
-}
 
 async function loadHomepageStats() {
   const donorElement = document.getElementById("donorCount");

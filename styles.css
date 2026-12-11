@@ -4642,6 +4642,16 @@ textarea:focus-visible{
   margin-inline:auto;
 }
 
+.site-header{
+  --v6-navy:#102d52;
+  --v6-red:#d71932;
+  --v6-line:#dfe7ef;
+}
+
+.site-header ~ .app-shell .topbar{
+  position:relative;
+}
+
 .v6-nav{
   position:sticky;
   top:0;

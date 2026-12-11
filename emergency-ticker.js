@@ -2,9 +2,14 @@
 
 const emergencyLifetimeMs = 24 * 60 * 60 * 1000;
 
-async function loadEmergencyTicker() {
+export async function loadEmergencyTicker() {
   const query = new URLSearchParams({ orderBy: '"createdAt"', limitToLast: "30" });
-  const records = await MyBloodApp.request("/EmergencyRequests.json?" + query);
+  const response = await fetch(
+    "https://lebanonbloodcategoryproject.firebaseio.com/EmergencyRequests.json?" + query,
+    { cache: "no-store" }
+  );
+  if (!response.ok) throw new Error("Firebase HTTP " + response.status);
+  const records = await response.json();
   const items = document.getElementById("emergencyItems");
   const details = document.getElementById("emergencyDetails");
 
@@ -62,5 +67,3 @@ function addUrgentContactLink(container, label, url) {
   link.textContent = label;
   container.append(link);
 }
-
-loadEmergencyTicker().catch(error => console.warn("Emergency requests unavailable:", error.message));
