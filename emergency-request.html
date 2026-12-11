@@ -4,14 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>أضف حالة طارئة | دمنا واحد</title>
+  <meta name="description" content="أضف طلب دم طارئ عبر دمنا واحد وشارك الرابط للمساعدة في الوصول إلى متبرعين.">
+  <link rel="canonical" href="https://mybloodisyours.com/emergency-request.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_LB">
+  <meta property="og:site_name" content="دمنا واحد">
+  <meta property="og:title" content="أضف حالة طارئة | دمنا واحد">
+  <meta property="og:description" content="بحاجة إلى متبرع بالدم؟ أضف طلبًا طارئًا عبر دمنا واحد.">
+  <meta property="og:url" content="https://mybloodisyours.com/emergency-request.html">
+  <meta property="og:image" content="https://mybloodisyours.com/assets/hero-donation-center-v3.png">
+  <meta property="og:image:alt" content="متبرعون بالدم في مركز للتبرع">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="emergency-request.css">
   <script src="app.js" defer></script>
   <script src="emergency-request.js" defer></script>
 </head>
-<body>
-<main class="v3-section">
-  <a href="index.html">العودة إلى الصفحة الرئيسية</a>
-  <header class="v3-section-head">
+<body class="emergency-page">
+<main class="v3-section emergency-shell">
+  <a class="emergency-home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+  <header class="v3-section-head emergency-banner">
+    <img src="assets/logo-64.png" alt="" width="56" height="56">
     <h1>أضف حالة طارئة</h1>
     <p>أرسل طلبًا لفريق دمنا واحد للمساعدة في العثور على متبرع بالدم.</p>
   </header>
@@ -41,17 +54,18 @@
     <div class="form-group">
       <label class="form-label" for="whatsapp">رقم واتساب (اختياري، مع رمز البلد)</label>
       <input class="form-control" id="whatsapp" type="tel" dir="ltr" placeholder="+961…" maxlength="30">
-      <label><input id="samePhone" type="checkbox"> استخدم رقم الاتصال نفسه لواتساب</label>
+      <label class="emergency-check"><input id="samePhone" type="checkbox"> استخدم رقم الاتصال نفسه لواتساب</label>
     </div>
-    <p><label><input type="checkbox" required> لدي موافقة المريض أو من ينوب عنه على نشر هذه المعلومات وأرقام التواصل على الموقع.</label></p>
+    <label class="emergency-check emergency-consent"><input type="checkbox" required> لدي موافقة المريض أو من ينوب عنه على نشر هذه المعلومات وأرقام التواصل على الموقع.</label>
     <button class="btn btn-primary" id="sendRequest" type="submit" disabled>إرسال الطلب</button>
     <p id="requestStatus" role="status" aria-live="polite"></p>
   </form>
-  <section class="form-card">
+  <section class="form-card emergency-donor">
     <h2>قادر تتبرع بالدم؟</h2>
     <p>سجّل اسمك كمتبرع حتى يتمكن من يحتاج إلى فئة دمك من التواصل معك.</p>
     <a class="btn btn-secondary" href="add-yourself.html">سجّل كمتبرع</a>
   </section>
+  <a class="emergency-share" href="https://wa.me/?text=%D8%A3%D8%B6%D9%81%20%D8%AD%D8%A7%D9%84%D8%A9%20%D8%B7%D8%A7%D8%B1%D8%A6%D8%A9%20https%3A%2F%2Fmybloodisyours.com%2Femergency-request.html" target="_blank" rel="noopener noreferrer">شارك رابط النموذج عبر واتساب</a>
 </main>
 </body>
 </html>

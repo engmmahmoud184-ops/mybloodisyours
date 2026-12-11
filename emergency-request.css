@@ -1,0 +1,36 @@
+.emergency-page{
+  min-height:100vh;
+  background:radial-gradient(ellipse at top right,#ffe4eb,transparent 42%),#f4f7fc;
+  color:#102d52;
+}
+.emergency-page .emergency-shell{width:min(100% - 28px,740px);margin:auto;padding:24px 0 44px}
+.emergency-home,.emergency-share{display:inline-block;color:#102d52;font-weight:750;padding-block:10px}
+.emergency-page .emergency-banner{
+  margin:10px 0 18px;
+  padding:clamp(24px,5vw,44px);
+  border-radius:24px;
+  background:linear-gradient(125deg,#102d52,#203e64 72%,#731b35);
+  color:#fff;
+  text-align:start;
+}
+.emergency-banner img{display:block;background:white;border-radius:14px;padding:5px}
+.emergency-banner h1{margin:12px 0 4px;color:inherit;font-size:clamp(1.8rem,5vw,2.9rem)}
+.emergency-page .emergency-banner p{color:#edf2fb;margin:0}
+.emergency-page .form-card{
+  padding:clamp(16px,4vw,28px);
+  border:1px solid #dde6f2;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 12px 32px #102d5210;
+}
+.emergency-page .form-control{min-height:48px;border-radius:12px;font-size:16px}
+.emergency-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;line-height:1.6}
+.emergency-check input{flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:#a51232}
+.emergency-consent{padding:12px;border-radius:12px;background:#fff3f5}
+#sendRequest{width:100%;margin-top:16px;min-height:48px;border-radius:12px}
+#requestStatus{margin:10px 0 0;font-weight:700}
+#requestStatus:empty{display:none}
+.emergency-page .emergency-donor{margin-top:16px;background:#edf4fe}
+.emergency-donor h2{margin:0}
+.emergency-share{margin-top:8px;color:#17613f}
+.emergency-page :focus-visible{outline:2px solid #a51232;outline-offset:3px}
