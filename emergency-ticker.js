@@ -1,5 +1,7 @@
 "use strict";
 
+const emergencyLifetimeMs = 24 * 60 * 60 * 1000;
+
 async function loadEmergencyTicker() {
   const query = new URLSearchParams({ orderBy: '"createdAt"', limitToLast: "30" });
   const records = await MyBloodApp.request("/EmergencyRequests.json?" + query);
@@ -7,11 +9,15 @@ async function loadEmergencyTicker() {
   const details = document.getElementById("emergencyDetails");
 
   Object.values(records || {})
-    .filter(record => record?.consent === true && /^\+?[0-9]{7,15}$/.test(record.phone))
+    .filter(record => record?.consent === true &&
+      Number.isFinite(record.createdAt) &&
+      record.createdAt + emergencyLifetimeMs > Date.now() &&
+      /^\+?[0-9]{7,15}$/.test(record.phone))
     .sort((a, b) => b.createdAt - a.createdAt)
     .forEach(record => {
       const button = document.createElement("button");
       button.type = "button";
+      const expiresAt = record.createdAt + emergencyLifetimeMs;
       button.append("حالة طارئة: المريض " + record.patient + " بحاجة إلى دم من فئة ");
       for (const [value, suffix] of [
         [record.blood, " في مستشفى " + record.hospital + ". للتبرع والتواصل: "],
@@ -23,6 +29,8 @@ async function loadEmergencyTicker() {
         button.append(part, suffix);
       }
       button.addEventListener("click", () => {
+        if (Date.now() >= expiresAt) return;
+        details.dataset.expiresAt = String(expiresAt);
         document.getElementById("emergencyInfo").textContent =
           "المريض: " + record.patient + " | المستشفى: " + record.hospital +
           " | فئة الدم: " + record.blood;
@@ -35,6 +43,13 @@ async function loadEmergencyTicker() {
         details.showModal();
       });
       items.append(button);
+      window.setTimeout(() => {
+        button.remove();
+        if (details.open && details.dataset.expiresAt === String(expiresAt)) {
+          details.close();
+        }
+        document.getElementById("emergencyTicker").hidden = !items.children.length;
+      }, Math.max(0, expiresAt - Date.now()));
     });
 
   document.getElementById("emergencyTicker").hidden = !items.children.length;
