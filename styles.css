@@ -5308,6 +5308,20 @@ textarea:focus-visible{
 .v6-footer h3{margin:0 0 14px;font-size:15px}
 .v6-footer-grid>div:not(:first-child){display:flex;flex-direction:column;gap:7px}
 .v6-footer-bottom{border-top:1px solid rgba(255,255,255,.12)}
+.v6-footer-bottom .v6-footer-social.v6-shell{
+  flex-direction:row;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:12px 0;
+}
+.v6-footer-social a{
+  padding:8px 14px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;
+  color:#fff;
+}
+.v6-footer-social a:hover,.v6-footer-social a:focus-visible{background:rgba(255,255,255,.15)}
 .v6-footer-bottom .v6-shell{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:rgba(255,255,255,.62);font-size:12px}
 
 @media(max-width:980px){
