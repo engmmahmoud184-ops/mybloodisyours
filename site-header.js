@@ -72,11 +72,47 @@ social.innerHTML = `
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#c13584" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#c13584" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="#c13584"/></svg>
   </a>
 `;
-const footer = document.querySelector(".v6-footer-bottom, footer");
-if (footer) {
-  footer.append(social);
-} else {
-  document.body.append(social);
-}
+const footer = document.createElement("footer");
+footer.className = "site-footer";
+footer.dir = "rtl";
+footer.lang = "ar";
+footer.innerHTML = `
+  <div class="site-footer-grid">
+    <section>
+      <a class="site-footer-brand" href="index.html">
+        <img src="assets/logo-64.png" alt="" width="48" height="48">
+        <span><strong>دمنا واحد</strong><small lang="en">My Blood Is Yours</small></span>
+      </a>
+      <p>مبادرة إنسانية تربط المحتاجين إلى الدم بالمتبرعين في لبنان.</p>
+    </section>
+    <nav aria-label="روابط التبرع">
+      <h2>التبرع بالدم</h2>
+      <a href="search-wizard.html">ابحث عن متبرع</a>
+      <a href="add-yourself.html">سجّل كمتبرع</a>
+      <a href="emergency-request.html">أضف حالة طارئة</a>
+      <a href="index.html#coverage">مناطق التغطية</a>
+    </nav>
+    <nav aria-label="روابط المشروع">
+      <h2>عن المشروع</h2>
+      <a href="about.html">عن دمنا واحد</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="privacy-policy.html">سياسة الخصوصية</a>
+    </nav>
+    <section class="site-footer-contact">
+      <h2>تابعنا وتواصل معنا</h2>
+      <a href="tel:+96170530939" dir="ltr">+961 70 530 939</a>
+      <a href="mailto:eng.mohamad.mahmoud1986@gmail.com" dir="ltr">eng.mohamad.mahmoud1986@gmail.com</a>
+    </section>
+  </div>
+  <div class="site-footer-bottom">
+    <span>صدقة جارية عن روح المرحومة إسعاف عمر درويش</span>
+    <small dir="ltr">© <span class="site-footer-year"></span> My Blood Is Yours</small>
+  </div>
+`;
+footer.querySelector(".site-footer-year").textContent = String(new Date().getFullYear());
+footer.querySelector(".site-footer-contact").append(social);
+const previousFooter = document.querySelector("footer");
+if (previousFooter) previousFooter.replaceWith(footer);
+else document.body.append(footer);
 
 loadEmergencyTicker().catch(error => console.warn("Emergency requests unavailable:", error.message));
