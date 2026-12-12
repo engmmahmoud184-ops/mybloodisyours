@@ -90,7 +90,6 @@ footer.innerHTML = `
       <a href="search-wizard.html">ابحث عن متبرع</a>
       <a href="add-yourself.html">سجّل كمتبرع</a>
       <a href="emergency-request.html">أضف حالة طارئة</a>
-      <a href="index.html#coverage">مناطق التغطية</a>
     </nav>
     <nav aria-label="روابط المشروع">
       <h2>عن المشروع</h2>
@@ -98,10 +97,17 @@ footer.innerHTML = `
       <a href="contact.html">تواصل معنا</a>
       <a href="privacy-policy.html">سياسة الخصوصية</a>
     </nav>
+    <nav aria-label="مناطق التغطية">
+      <h2>مناطق التغطية</h2>
+      <a href="albekaa.html">البقاع</a>
+      <a href="beirut.html">بيروت</a>
+      <a href="north-lebanon.html">الشمال</a>
+      <a href="south-lebanon.html">الجنوب</a>
+    </nav>
     <section class="site-footer-contact">
       <h2>تابعنا وتواصل معنا</h2>
-      <a href="tel:+96170530939" dir="ltr">+961 70 530 939</a>
-      <a href="mailto:eng.mohamad.mahmoud1986@gmail.com" dir="ltr">eng.mohamad.mahmoud1986@gmail.com</a>
+      <a href="tel:+96170530939"><bdi dir="ltr">+961 70 530 939</bdi></a>
+      <a href="mailto:eng.mohamad.mahmoud1986@gmail.com">راسلنا بالبريد الإلكتروني</a>
     </section>
   </div>
   <div class="site-footer-bottom">
