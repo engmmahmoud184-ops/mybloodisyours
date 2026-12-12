@@ -5308,20 +5308,24 @@ textarea:focus-visible{
 .v6-footer h3{margin:0 0 14px;font-size:15px}
 .v6-footer-grid>div:not(:first-child){display:flex;flex-direction:column;gap:7px}
 .v6-footer-bottom{border-top:1px solid rgba(255,255,255,.12)}
-.v6-footer-bottom .v6-footer-social.v6-shell{
-  flex-direction:row;
+.site-social{
+  display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:10px;
-  padding:12px 0;
+  gap:12px;
+  padding:16px;
 }
-.v6-footer-social a{
-  padding:8px 14px;
-  border:1px solid rgba(255,255,255,.25);
+.site-social a{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:1px solid #dfe7ef;
   border-radius:999px;
-  color:#fff;
+  background:#fff;
 }
-.v6-footer-social a:hover,.v6-footer-social a:focus-visible{background:rgba(255,255,255,.15)}
+.site-social svg{width:24px;height:24px}
+.site-social a:hover,.site-social a:focus-visible{background:#ffeef3;outline:2px solid #d71932}
 .v6-footer-bottom .v6-shell{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:rgba(255,255,255,.62);font-size:12px}
 
 @media(max-width:980px){

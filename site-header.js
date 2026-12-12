@@ -58,4 +58,25 @@ menu.addEventListener("click", () => {
   menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 
+const social = document.createElement("nav");
+social.className = "site-social";
+social.setAttribute("aria-label", "تابع دمنا واحد على وسائل التواصل");
+social.innerHTML = `
+  <a href="https://www.youtube.com/@MyBloodIsYours-lf2sp/featured" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=100080237373615" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0866ff"/><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.2c0-.9.3-1.5 1.6-1.5h1.6V5a18 18 0 0 0-2.3-.2c-2.5 0-4 1.5-4 4.1V11H8v3h2.4v8z" fill="#fff"/></svg>
+  </a>
+  <a href="https://www.instagram.com/mybloodisyourslb/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#c13584" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#c13584" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="#c13584"/></svg>
+  </a>
+`;
+const footer = document.querySelector(".v6-footer-bottom, footer");
+if (footer) {
+  footer.append(social);
+} else {
+  document.body.append(social);
+}
+
 loadEmergencyTicker().catch(error => console.warn("Emergency requests unavailable:", error.message));
