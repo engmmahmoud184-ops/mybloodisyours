@@ -4,29 +4,30 @@ const template = document.createElement("template");
 template.innerHTML = `
 <header class="v6-nav site-header" dir="ltr">
   <a class="v6-brand" href="index.html">
-    <img src="assets/logo-64.png" alt="My Blood Is Yours logo">
+    <img src="assets/logo-64.png" alt="">
     <span>
-      <strong>My Blood Is Yours</strong>
-      <small>دمنا واحد</small>
+      <strong lang="ar" dir="rtl">دمنا واحد</strong>
+      <small lang="en">My Blood Is Yours</small>
     </span>
   </a>
 
   <button class="v6-menu"
           type="button"
-          aria-label="Open menu"
           aria-expanded="false"
           aria-controls="v6NavLinks">
-    ☰
+    <span aria-hidden="true">☰</span>
+    <span lang="ar" dir="rtl">القائمة</span>
+    <small lang="en">Menu</small>
   </button>
 
-<nav id="v6NavLinks" class="v6-nav-links">
-    <a href="index.html#how">How It Works</a>
-    <a href="index.html#coverage">Lebanon Coverage</a>
-    <a href="index.html#supporters">Supporters</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="emergency-request.html" lang="ar">أضف حالة طارئة</a>
-    <a class="v6-nav-cta" href="search-wizard.html">Find Blood Donor</a>
+  <nav id="v6NavLinks" class="v6-nav-links">
+    <a href="index.html#how"><span lang="ar" dir="rtl">كيف يعمل الموقع</span><small lang="en">How It Works</small></a>
+    <a href="index.html#coverage"><span lang="ar" dir="rtl">مناطق التغطية</span><small lang="en">Lebanon Coverage</small></a>
+    <a href="index.html#supporters"><span lang="ar" dir="rtl">الداعمون</span><small lang="en">Supporters</small></a>
+    <a href="about.html"><span lang="ar" dir="rtl">عن المشروع</span><small lang="en">About Us</small></a>
+    <a href="contact.html"><span lang="ar" dir="rtl">تواصل معنا</span><small lang="en">Contact Us</small></a>
+    <a href="emergency-request.html"><span lang="ar" dir="rtl">أضف حالة طارئة</span><small lang="en">Add an Urgent Request</small></a>
+    <a class="v6-nav-cta" href="search-wizard.html"><span lang="ar" dir="rtl">ابحث عن متبرع</span><small lang="en">Find a Blood Donor</small></a>
   </nav>
 </header>
   <section id="emergencyTicker" class="v6-shell urgent-ticker" hidden lang="ar" dir="rtl" aria-label="الحالات الطارئة">
@@ -55,7 +56,6 @@ const nav = document.getElementById("v6NavLinks");
 menu.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   menu.setAttribute("aria-expanded", String(open));
-  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 
 const social = document.createElement("nav");

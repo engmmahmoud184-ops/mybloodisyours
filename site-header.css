@@ -1,0 +1,17 @@
+.site-header .v6-nav-links { gap: clamp(8px, 1.25vw, 19px); }
+.site-header .v6-nav-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  line-height: 1.2;
+  text-align: center;
+}
+.site-header .v6-nav-links small { font-size: .75em; font-weight: 650; }
+.site-header .v6-menu { font-size: .88rem; line-height: 1.2; padding: 5px; }
+.site-header .v6-menu span, .site-header .v6-menu small { display: block; }
+.site-header .v6-menu [aria-hidden] { font-size: 1.25rem; }
+@media (max-width: 980px) {
+  .site-header .v6-nav-links { top: 100%; max-height: 75vh; overflow-y: auto; }
+  .site-header .v6-nav-links a { padding-block: 8px; }
+}
