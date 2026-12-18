@@ -118,6 +118,7 @@ function render(r) {
     if (blob && article.isConnected) {
       get("img").src = URL.createObjectURL(blob);
       get(".save").disabled = false;
+      get(".copy").disabled = false;
     }
   });
   const call = get(".call");
@@ -130,16 +131,59 @@ function render(r) {
     a.href = get("img").src;
     a.download = "mybloodisyours.png";
     a.click();
-    feedback.textContent = "أرفق الصورة وانسخ النص معها ليظهر رابط التواصل والتسجيل.";
+    feedback.textContent = "بدأ تنزيل البطاقة. أرفق النص معها لتظهر روابط التواصل والتسجيل.";
+    showMessage();
+  }
+  function showMessage(expanded = false) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "عرض النص إذا ظهرَت الصورة وحدها";
+    const field = document.createElement("textarea");
+    field.readOnly = true;
+    field.value = message;
+    field.dir = "rtl";
+    field.onfocus = () => field.select();
+    details.append(summary, field);
+    details.open = expanded;
+    feedback.append(details);
+    if (expanded) field.select();
+  }
+  // Rich editors can paste both together. Other apps choose PNG or plain text.
+  async function richCard() {
+    const reader = new FileReader();
+    const image = document.createElement("img");
+    image.src = await new Promise((resolve, reject) => {
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      png.then(blob => reader.readAsDataURL(blob));
+    });
+    image.width = 420;
+    const caption = document.createElement("div");
+    caption.dir = "rtl";
+    for (const line of message.split("\n")) {
+      caption.append(line, document.createElement("br"));
+    }
+    return new Blob([image.outerHTML, caption.outerHTML], {type:"text/html"});
   }
   get(".save").onclick = download;
   get(".copy").onclick = async () => {
     try {
-      await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
-      feedback.textContent = "نُسخت الصورة. الصقها في المحادثة وأرفق النص لتبقى الروابط قابلة للضغط.";
+      await navigator.clipboard.write([new ClipboardItem({
+        "image/png": png,
+        "text/plain": new Blob([message], {type:"text/plain"}),
+        "text/html": richCard()
+      })]);
+      feedback.textContent = "نُسخت البطاقة والنص معًا. بعض التطبيقات تلصق واحدًا منهما فقط.";
+      showMessage();
     } catch {
       download();
-      feedback.textContent = "تعذّر نسخ الصورة. بدأ تنزيلها لتشاركها من جهازك.";
+      try {
+        await navigator.clipboard.writeText(message);
+        feedback.textContent = "تعذّر النسخ معًا. نُسخ النص وبدأ تنزيل البطاقة.";
+      } catch {
+        feedback.textContent = "بدأ تنزيل البطاقة. انسخ النص المحدّد يدويًا.";
+        showMessage(true);
+      }
     }
   };
   png.then(blob => {
@@ -159,19 +203,6 @@ function render(r) {
     };
     get(".tools").append(share);
   });
-  get(".message").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(message);
-      feedback.textContent = "نُسخ النص مع روابطه.";
-    } catch {
-      feedback.textContent = "انسخ النص المحدّد يدويًا.";
-      const field = document.createElement("textarea");
-      field.readOnly = true;
-      field.value = message;
-      feedback.append(field);
-      field.select();
-    }
-  };
   list.append(article);
   setTimeout(() => {
     URL.revokeObjectURL(get("img").src);

@@ -14,6 +14,8 @@
 .tools { display:grid; grid-template-columns:repeat(3,1fr); padding:12px; gap:7px; font-size:clamp(12px,3.4vw,15px) }
 .tools>* { padding:6px 2px }
 .tools .send { grid-column:span 2; background:#087654; color:white }
+.tools .copy { grid-column:span 2; background:#b20e44; color:white }
+.feedback summary { cursor:pointer }
 .tools .share-image { grid-column:1/-1; background:#102d52; color:white }
 .tools .call { font-size:.88em; overflow-wrap:anywhere }
 .tools>*:hover,.case-head a:hover,.join:hover { filter:brightness(.94) }
