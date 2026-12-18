@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="emergency-request.css">
   <link rel="stylesheet" href="short-video.css">
   <script src="app.js" defer></script>
-  <script src="emergency-request.js" defer></script>
+  <script src="emergency-request.js?v=2" defer></script>
 <link rel="stylesheet" href="site-footer.css?v=2">
 <link rel="stylesheet" href="site-header.css">
 <script type="module" src="site-header.js?v=bilingual1"></script>
 </head>
 <body class="emergency-page">
 <main class="v3-section emergency-shell">
-  <a class="emergency-home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+  <a class="emergency-home" href="emergencies.html">عرض الحالات الطارئة ومشاركتها</a>
   <header class="v3-section-head emergency-banner">
     <img src="assets/logo-64.png" alt="" width="56" height="56">
     <h1>أضف حالة طارئة</h1>
@@ -60,7 +60,7 @@
       <input class="form-control" id="whatsapp" type="tel" dir="ltr" placeholder="+961…" maxlength="30">
       <label class="emergency-check"><input id="samePhone" type="checkbox"> استخدم رقم الاتصال نفسه لواتساب</label>
     </div>
-    <label class="emergency-check emergency-consent"><input type="checkbox" required> لدي موافقة المريض أو من ينوب عنه على نشر هذه المعلومات وأرقام التواصل على الموقع.</label>
+    <label class="emergency-check emergency-consent"><input type="checkbox" required> لدي موافقة المريض أو من ينوب عنه على نشر هذه المعلومات وأرقام التواصل على الموقع ومشاركتها كبطاقة عبر واتساب. تظهر الحالة لمدة ٢٤ ساعة، وقد تبقى النسخ المتداولة بعد ذلك.</label>
     <button class="btn btn-primary" id="sendRequest" type="submit" disabled>إرسال الطلب</button>
     <p id="requestStatus" role="status" aria-live="polite"></p>
   </form>

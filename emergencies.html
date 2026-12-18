@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>الحالات الطارئة | دمنا واحد</title>
+  <meta property="og:title" content="دمنا واحد | نداءات عاجلة للتبرّع بالدم في لبنان">
+  <meta property="og:image" content="https://mybloodisyours.com/assets/logo-512.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-header.css">
+  <link rel="stylesheet" href="site-footer.css?v=2">
+  <link rel="stylesheet" href="emergencies.css">
+  <script type="module" src="site-header.js?v=cards"></script>
+  <script type="module" src="emergencies.js"></script>
+</head>
+<body class="requests">
+<main>
+  <div class="case-head">
+    <div>
+      <h1>الحالات الطارئة</h1>
+      <p>نداءات آخر ٢٤ ساعة في لبنان. تواصل مع العائلة للتأكد من الحاجة قبل التوجّه أو المشاركة.</p>
+    </div>
+    <a href="emergency-request.html">＋ أضف حالة طارئة</a>
+  </div>
+  <p id="notice" role="status">جارٍ تحميل الحالات…</p>
+  <div id="cases"></div>
+  <a class="join" href="add-yourself.html">سجّل فئة دمك مع دمنا واحد لتتمكّن عائلة بحاجة للدم من الوصول إليك ←</a>
+  <template id="card">
+    <article>
+      <div class="poster">
+        <a class="contact" rel="noreferrer"><img alt=""></a>
+        <a class="register" href="add-yourself.html" aria-label="سجّل فئة دمك"></a>
+      </div>
+      <div class="tools">
+        <a class="send" target="_blank" rel="noopener noreferrer">شارك النص على واتساب</a>
+        <a class="call" dir="ltr"></a>
+        <button class="copy">نسخ البطاقة</button>
+        <button class="save">حفظ الصورة</button>
+        <button class="message">نسخ النص</button>
+      </div>
+      <div class="feedback" role="status"></div>
+    </article>
+  </template>
+</main>
+</body>
+</html>

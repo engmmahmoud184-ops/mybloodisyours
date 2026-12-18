@@ -1,4 +1,4 @@
-import { loadEmergencyTicker } from "./emergency-ticker.js?v=5";
+import { loadEmergencyTicker } from "./emergency-ticker.js?v=6";
 
 const template = document.createElement("template");
 template.innerHTML = `
@@ -26,7 +26,7 @@ template.innerHTML = `
     <a href="index.html#supporters"><span lang="ar" dir="rtl">الداعمون</span><small lang="en">Supporters</small></a>
     <a href="about.html"><span lang="ar" dir="rtl">عن المشروع</span><small lang="en">About Us</small></a>
     <a href="contact.html"><span lang="ar" dir="rtl">تواصل معنا</span><small lang="en">Contact Us</small></a>
-    <a href="emergency-request.html"><span lang="ar" dir="rtl">أضف حالة طارئة</span><small lang="en">Add an Urgent Request</small></a>
+    <a href="emergencies.html"><span lang="ar" dir="rtl">الحالات الطارئة</span><small lang="en">Urgent Requests</small></a>
     <a class="v6-nav-cta" href="search-wizard.html"><span lang="ar" dir="rtl">ابحث عن متبرع</span><small lang="en">Find a Blood Donor</small></a>
   </nav>
 </header>
@@ -89,6 +89,7 @@ footer.innerHTML = `
       <h2>التبرع بالدم</h2>
       <a href="search-wizard.html">ابحث عن متبرع</a>
       <a href="add-yourself.html">سجّل كمتبرع</a>
+      <a href="emergencies.html">الحالات الطارئة</a>
       <a href="emergency-request.html">أضف حالة طارئة</a>
     </nav>
     <nav aria-label="روابط المشروع">
@@ -121,4 +122,6 @@ const previousFooter = document.querySelector("footer");
 if (previousFooter) previousFooter.replaceWith(footer);
 else document.body.append(footer);
 
-loadEmergencyTicker().catch(error => console.warn("Emergency requests unavailable:", error.message));
+if (!document.getElementById("cases")) {
+  loadEmergencyTicker().catch(error => console.warn("Emergency requests unavailable:", error.message));
+}

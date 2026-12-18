@@ -38,7 +38,7 @@ if (window.MyBloodApp) {
     button.disabled = true;
     statusMessage.textContent = "جارٍ إرسال الطلب…";
     try {
-      await MyBloodApp.request("/EmergencyRequests.json", {
+      const result = await MyBloodApp.request("/EmergencyRequests.json", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -49,7 +49,11 @@ if (window.MyBloodApp) {
       });
       form.reset();
       whatsappInput.disabled = false;
-      statusMessage.textContent = "تم حفظ الحالة الطارئة للنشر على الصفحة الرئيسية.";
+      statusMessage.textContent = "تم نشر الحالة. ";
+      const link = document.createElement("a");
+      link.href = "emergencies.html#" + encodeURIComponent(result.name);
+      link.textContent = "افتح البطاقة وشاركها على واتساب";
+      statusMessage.append(link);
     } catch {
       statusMessage.textContent = "تعذّر إرسال الطلب. يرجى المحاولة مجددًا.";
     } finally {

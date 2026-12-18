@@ -2,24 +2,29 @@
 
 const emergencyLifetimeMs = 24 * 60 * 60 * 1000;
 
-export async function loadEmergencyTicker() {
+export async function activeRequests() {
   const query = new URLSearchParams({ orderBy: '"createdAt"', limitToLast: "30" });
   const response = await fetch(
     "https://lebanonbloodcategoryproject.firebaseio.com/EmergencyRequests.json?" + query,
-    { cache: "no-store" }
+    { cache: "no-store", signal: AbortSignal.timeout(15000) }
   );
   if (!response.ok) throw new Error("Firebase HTTP " + response.status);
   const records = await response.json();
+  return Object.entries(records || {})
+    .map(([id, data]) => ({ ...data, id, expiresAt: data.createdAt + emergencyLifetimeMs }))
+    .filter(record => record?.consent === true &&
+      typeof record.patient === "string" && typeof record.hospital === "string" &&
+      /^(A|B|AB|O)[+-]$/.test(record.blood) &&
+      Number.isFinite(record.createdAt) &&
+      record.expiresAt > Date.now() &&
+      /^\+?[0-9]{7,15}$/.test(record.phone))
+    .sort((a, b) => b.createdAt - a.createdAt);
+}
+
+export async function loadEmergencyTicker() {
   const items = document.getElementById("emergencyItems");
   const details = document.getElementById("emergencyDetails");
-
-  Object.values(records || {})
-    .filter(record => record?.consent === true &&
-      Number.isFinite(record.createdAt) &&
-      record.createdAt + emergencyLifetimeMs > Date.now() &&
-      /^\+?[0-9]{7,15}$/.test(record.phone))
-    .sort((a, b) => b.createdAt - a.createdAt)
-    .forEach(record => {
+  (await activeRequests()).forEach(record => {
       const button = document.createElement("button");
       button.type = "button";
       const expiresAt = record.createdAt + emergencyLifetimeMs;
@@ -41,6 +46,7 @@ export async function loadEmergencyTicker() {
           " | فئة الدم: " + record.blood;
         const links = document.getElementById("emergencyLinks");
         links.replaceChildren();
+        addUrgentContactLink(links, "عرض البطاقة ومشاركتها", "emergencies.html#" + encodeURIComponent(record.id));
         addUrgentContactLink(links, "اتصال", "tel:" + record.phone);
         if (/^[1-9][0-9]{6,14}$/.test(record.whatsapp)) {
           addUrgentContactLink(links, "واتساب", "https://wa.me/" + record.whatsapp);
